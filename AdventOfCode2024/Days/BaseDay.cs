@@ -5,18 +5,18 @@ using Tools.Mathematics.Vectors;
 
 public abstract class BaseDay
 {
-    private List<string> _inputLines;
+    private List<string>? _inputLines;
 
-    private List<long> _inputLinesAsNumbers;
+    private List<long>? _inputLinesAsNumbers;
 
-    private List<Vector2Int> _inputLinesAsVector2;
+    private List<Vector2Int>? _inputLinesAsVector2;
 
-    private char[][] _inputAsChars;
-    private List<List<char>> _inputAsLists;
+    private char[][]? _inputAsChars;
+    private List<List<char>>? _inputAsLists;
 
-    private Grid2D<char> _inputAsGrid;
+    private Grid2D<char>? _inputAsGrid;
 
-    protected string Input;
+    protected string Input = null!;
 
     public async Task ReadInput()
     {

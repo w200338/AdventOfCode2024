@@ -8,11 +8,13 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Days\" />
+    <ProjectReference Include="..\AdventOfCode2024.Tools\AdventOfCode2024.Tools.csproj" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\AdventOfCode2024.Tools\AdventOfCode2024.Tools.csproj" />
+    <None Update="Days\**\input.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
 
 </Project>

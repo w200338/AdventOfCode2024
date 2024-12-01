@@ -25,11 +25,11 @@ public abstract class BaseDay
         Input = await reader.ReadToEndAsync();
     }
 
-    public List<string> InputLines => _inputLines ??= Input.Split(Environment.NewLine).ToList();
+    public List<string> InputAsStrings => _inputLines ??= Input.Split(Environment.NewLine).ToList();
 
-    public List<long> InputLinesAsNumbers => _inputLinesAsNumbers ??= InputLines.Select(long.Parse).ToList();
+    public List<long> InputAsNumbers => _inputLinesAsNumbers ??= InputAsStrings.Select(long.Parse).ToList();
 
-    public List<Vector2Int> InputLinesAsVector2 => _inputLinesAsVector2 ??= InputLines.Select(line =>
+    public List<Vector2Int> InputAsVector2 => _inputLinesAsVector2 ??= InputAsStrings.Select(line =>
     {
         string[] values = line.Split(',');
         return new Vector2Int(int.Parse(values[0]), int.Parse(values[1]));
@@ -48,7 +48,7 @@ public abstract class BaseDay
                 return _inputAsChars;
             }
 
-            List<string> allLines = InputLines;
+            List<string> allLines = InputAsStrings;
             _inputAsChars = new char[allLines.Count][];
 
             for (var i = 0; i < allLines.Count; i++)
@@ -69,7 +69,7 @@ public abstract class BaseDay
                 return _inputAsLists;
             }
 
-            _inputAsLists = InputLines.Select(l => l.ToCharArray().ToList()).ToList();
+            _inputAsLists = InputAsStrings.Select(l => l.ToCharArray().ToList()).ToList();
 
             return _inputAsLists;
         }

@@ -25,7 +25,24 @@ public abstract class BaseDay
         Input = await reader.ReadToEndAsync();
     }
 
-    public List<string> InputAsStrings => _inputLines ??= Input.Split(Environment.NewLine).ToList();
+    public List<string> InputAsStrings
+    {
+        get
+        {
+            if (_inputLines is not null)
+            {
+                return _inputLines;
+            }
+
+            _inputLines ??= Input.Split(Environment.NewLine).ToList();
+            if (_inputLines.Last() == string.Empty)
+            {
+                _inputLines.RemoveAt(_inputLines.Count - 1);
+            }
+
+            return _inputLines;
+        }
+    }
 
     public List<long> InputAsNumbers => _inputLinesAsNumbers ??= InputAsStrings.Select(long.Parse).ToList();
 

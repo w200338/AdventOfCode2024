@@ -25,6 +25,8 @@ public abstract class BaseDay
         Input = await reader.ReadToEndAsync();
     }
 
+    public List<string> InputLines => InputAsStrings;
+
     public List<string> InputAsStrings
     {
         get

@@ -34,4 +34,14 @@ public class RectangleInt
 	{
 		return point.X >= Position.X && point.X <= Position.X + Size.X && point.Y >= Position.Y && point.Y <= Position.Y + Size.Y;
 	}
+
+	public bool IsOnEdge(Vector2Int point)
+	{
+		return point.X == Position.X || point.X == Position.X + Size.X || point.Y == Position.Y || point.Y == Position.Y + Size.Y;
+	}
+
+	public bool IsOnCorner(Vector2Int point)
+	{
+		return (point.X == Position.X || point.X == Position.X + Size.X) && (point.Y == Position.Y || point.Y == Position.Y + Size.Y);
+	}
 }

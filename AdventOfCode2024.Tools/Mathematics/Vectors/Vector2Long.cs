@@ -22,6 +22,16 @@ public struct Vector2Long
 
     public static Vector2Long Zero => new Vector2Long(0, 0);
 
+    public static bool operator ==(Vector2Long a, Vector2Long b)
+    {
+        return a.X == b.X && a.Y == b.Y;
+    }
+
+    public static bool operator !=(Vector2Long a, Vector2Long b)
+    {
+        return !(a == b);
+    }
+
     public static Vector2Long operator +(Vector2Long a, Vector2Long b)
     {
         return new Vector2Long(a.X + b.X, a.Y + b.Y);

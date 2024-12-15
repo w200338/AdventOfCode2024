@@ -10,6 +10,17 @@ public static class StringExtensions
     /// <param name="input"></param>
     /// <param name="includeNegatives"></param>
     /// <returns></returns>
+    public static List<int> ExtractInts(this string input, bool includeNegatives = false) =>
+        ExtractNumbers(input, includeNegatives).Select(i => (int)i).ToList();
+
+    /// <summary>
+    /// Get all numbers in a string.
+    /// <br />
+    /// E.g.: "x=12,y=16" returns 12 and 16
+    /// </summary>
+    /// <param name="input"></param>
+    /// <param name="includeNegatives"></param>
+    /// <returns></returns>
     public static List<long> ExtractNumbers(this string input, bool includeNegatives = false)
     {
         List<long> numbers = new List<long>();

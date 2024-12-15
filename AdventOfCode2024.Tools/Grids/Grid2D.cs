@@ -72,7 +72,7 @@ public class Grid2D<T> : IEnumerable<Grid2D<T>.EnumerationResult>
 
 	public Grid2D(List<List<T>> data)
 	{
-		if (data.Max(l => l.Count) == data.Min(l => l.Count))
+		if (data.Max(l => l.Count) != data.Min(l => l.Count))
 		{
 			throw new Exception("Input must be rectangular");
 		}
@@ -228,7 +228,7 @@ public class Grid2D<T> : IEnumerable<Grid2D<T>.EnumerationResult>
 		return GetEnumerator();
 	}
 
-	public struct EnumerationResult
+	public readonly struct EnumerationResult
 	{
 		public int X { get; }
 

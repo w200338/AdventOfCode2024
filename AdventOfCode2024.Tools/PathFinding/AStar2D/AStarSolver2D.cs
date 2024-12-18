@@ -13,6 +13,8 @@ public class AStarSolver2D
 
     public bool WalkDiagonal { get; set; }
 
+    public Func<GridCell2D, GridCell2D, double> CalculateGScoreFunc { get; set; } = CalculateGScore;
+
     protected readonly Grid2D<AStarGridCell2D> Grid;
 
     public AStarSolver2D(int width, int height)
@@ -86,7 +88,7 @@ public class AStarSolver2D
                 if (current.CameFrom == null || !current.CameFrom.Equals(neighbor))
                 {
                     // calculate new scores
-                    double newGScore = current.GScore + Vector2Int.Distance(neighbor.Position, current.Position);   // Distance between current tile and neighbor tile
+                    double newGScore = current.GScore + CalculateGScoreFunc(current, neighbor);   // Distance between current tile and neighbor tile (or other function)
                     double newFScore = newGScore + Vector2Int.Distance(EndPos, neighbor.Position);                  // Distance between target and neighbor + GScore
 
                     // check if this path is better
@@ -171,8 +173,8 @@ public class AStarSolver2D
         return Vector2Int.Distance(EndPos, position);
     }
 
-    protected virtual double CalculateGScore(Vector2Int currentPos, Vector2Int neighborPos)
+    protected static double CalculateGScore(GridCell2D currentPos, GridCell2D neighborPos)
     {
-        return neighborPos.Distance(currentPos);
+        return neighborPos.Position.Distance(currentPos.Position);
     }
 }

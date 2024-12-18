@@ -5,7 +5,7 @@ using Mathematics.Vectors;
 
 public class GridCell2D : IComparable<GridCell2D>
 {
-    public Vector2Int Position { get; set; }
+    public Vector2Int Position { get; init; }
     public bool Walkable { get; set; }
     public double DistanceFromStart { get; set; } = double.PositiveInfinity;
 
@@ -31,11 +31,11 @@ public class GridCell2D : IComparable<GridCell2D>
     /// <inheritdoc />
     public override int GetHashCode()
     {
-        return Position != null ? Position.GetHashCode() : 0;
+        return Position.GetHashCode();
     }
 
     /// <inheritdoc />
-    public int CompareTo(GridCell2D other)
+    public int CompareTo(GridCell2D? other)
     {
         if (ReferenceEquals(this, other)) return 0;
         if (ReferenceEquals(null, other)) return 1;

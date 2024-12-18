@@ -1,5 +1,7 @@
 ﻿namespace AdventOfCode2024.Tools.Mathematics.Vectors;
 
+using AdventOfCode2024.Tools.Enums;
+
 public struct Vector2Int
 {
     /// <summary>
@@ -183,6 +185,39 @@ public struct Vector2Int
 
         return new Vector2Int(x, y);
     }
+
+    /// <summary>
+    /// Add a direction to a vector
+    /// </summary>
+    /// <param name="a"></param>
+    /// <param name="direction"></param>
+    /// <returns></returns>
+    public static Vector2Int operator +(Vector2Int a, Direction direction) =>
+        direction switch
+        {
+            Direction.None => a,
+            Direction.Up => a + Up,
+            Direction.Down => a + Down,
+            Direction.Left => a + Left,
+            Direction.Right => a + Right,
+            _ => throw new ArgumentOutOfRangeException(nameof(direction), direction, null)
+        };
+
+    /// <summary>
+    /// Add a compass direction to a vector
+    /// </summary>
+    /// <param name="a"></param>
+    /// <param name="direction">Compass direction</param>
+    /// <returns></returns>
+    public static Vector2Int operator +(Vector2Int a, Compass direction) =>
+        direction switch
+        {
+            Compass.North => a + Up,
+            Compass.South => a + Down,
+            Compass.West => a + Left,
+            Compass.East => a + Right,
+            _ => throw new ArgumentOutOfRangeException(nameof(direction), direction, null)
+        };
 
     public bool Equals(Vector2Int other)
     {

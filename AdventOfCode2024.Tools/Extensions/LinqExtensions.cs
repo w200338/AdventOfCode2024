@@ -8,9 +8,13 @@ public static class LinqExtensions
     // https://stackoverflow.com/a/33336576
     public static IEnumerable<IEnumerable<T>> DifferentCombinations<T>(this IEnumerable<T> elements, int k)
     {
-        return k == 0 ? new[] { Array.Empty<T>() } :
-            elements.SelectMany((e, i) =>
-                elements.Skip(i + 1).DifferentCombinations(k - 1).Select(c => (new[] { e }).Concat(c)));
+        if (k == 0)
+        {
+            return new[] { Array.Empty<T>() };
+        }
+        
+        return elements.SelectMany((e, i) =>
+                elements.Skip(i + 1).DifferentCombinations(k - 1).Select(c => new[] { e }.Concat(c)));
     }
 
     public static IEnumerable<(string Left, string Right)> SplitInTwo(this IEnumerable<string> elements, char splitChar) =>

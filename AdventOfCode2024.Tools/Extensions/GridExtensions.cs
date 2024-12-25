@@ -2,20 +2,45 @@
 
 using System.Text;
 using Grids;
+using Mathematics.Vectors;
 using PathFinding.AStar2D;
 
 public static class GridExtensions
 {
-    public static string PrintGrid(this Grid2D<char> grid)
+    public static string PrintGrid(this Grid2D<char> grid, Dictionary<Vector2Int, char>? overrides = null)
     {
         var stringBuilder = new StringBuilder();
         
-        foreach (List<Grid2D<char>.EnumerationResult> row in grid.GetRows())
+        if (overrides is not null)
         {
-            stringBuilder.AppendJoin("", row.Select(i => i.Item));
-            stringBuilder.AppendLine();
-        }
+            int currentRow = 0;
+            foreach (Grid2D<char>.EnumerationResult result in grid)
+            {
+                if (result.Position.Y != currentRow)
+                {
+                    stringBuilder.AppendLine();
+                    currentRow = result.Position.Y;
+                }
 
+                if (overrides.TryGetValue(result.Position, out char overrideValue))
+                {
+                    stringBuilder.Append(overrideValue);
+                }
+                else
+                {
+                    stringBuilder.Append(result.Item);
+                }
+            }
+        }
+        else
+        {
+            foreach (List<Grid2D<char>.EnumerationResult> row in grid.GetRows())
+            {
+                stringBuilder.AppendJoin("", row.Select(i => i.Item));
+                stringBuilder.AppendLine();
+            }
+        }
+        
         return stringBuilder.ToString();
     }
 
